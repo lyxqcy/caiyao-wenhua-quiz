@@ -1,0 +1,565 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>菜肴文化 · 互动练习</title>
+<style>
+:root{
+  --bg:#f4f0e8; --paper:#fffdf9; --paper-2:#fbf8f1; --ink:#263238; --muted:#68727c;
+  --line:#e4ddd2; --line-strong:#d4c9b9; --accent:#9f3f32; --accent-dark:#7f2f26;
+  --accent-soft:#f7e8e3; --gold:#b9822e; --ok:#227458; --ok-soft:#e9f5ef;
+  --warn:#a86a17; --warn-soft:#fff4df; --bad:#b33b3b; --bad-soft:#fdeceb;
+  --blue:#315c85; --blue-soft:#edf4fb; --shadow:0 14px 36px rgba(53,42,30,.09);
+  --radius:18px; --radius-sm:12px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:
+    radial-gradient(circle at 10% 0,rgba(159,63,50,.06),transparent 28rem),
+    radial-gradient(circle at 95% 12%,rgba(185,130,46,.07),transparent 24rem), var(--bg);
+  color:var(--ink); font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",Arial,sans-serif;
+  line-height:1.65; min-height:100vh;
+}
+button,input,textarea{font:inherit}
+button{color:inherit}
+button:focus-visible,label:focus-within,textarea:focus{outline:3px solid rgba(49,92,133,.22);outline-offset:2px}
+.site-header{background:#2e211d;color:#fffaf3;position:relative;overflow:hidden}
+.site-header:after{content:"";position:absolute;inset:auto -6rem -7rem auto;width:24rem;height:12rem;border-radius:50%;background:rgba(255,255,255,.04);transform:rotate(-8deg)}
+.header-inner{max-width:1180px;margin:0 auto;padding:22px 24px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:14px;min-width:0}
+.brand-mark{width:46px;height:46px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;background:#a64738;color:#fff;font-family:"STKaiti","KaiTi",serif;font-size:28px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.brand h1{font-size:22px;line-height:1.2;margin:0;letter-spacing:.06em;font-weight:700}
+.brand small{display:block;margin-top:4px;color:#d8c8bb;font-size:12px;letter-spacing:.14em}
+.header-note{font-size:12px;color:#d8c8bb;border:1px solid rgba(255,255,255,.17);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.page-shell{max-width:1180px;margin:0 auto;padding:18px 24px 46px}
+.set-tabs{display:flex;gap:10px;align-items:stretch;margin:0 0 16px;overflow:auto;padding-bottom:2px}
+.set-tab{border:1px solid var(--line);background:rgba(255,253,249,.78);border-radius:14px;padding:11px 15px;cursor:pointer;min-width:190px;text-align:left;display:flex;align-items:center;justify-content:space-between;gap:16px;transition:.18s ease}
+.set-tab:hover{border-color:#cdbfae;transform:translateY(-1px)}
+.set-tab.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 8px 18px rgba(159,63,50,.18)}
+.set-tab b{display:block;font-size:15px}
+.set-tab span{display:block;font-size:11px;opacity:.75;margin-top:2px}
+.set-tab em{font-style:normal;font-size:12px;background:rgba(38,50,56,.08);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.set-tab.active em{background:rgba(255,255,255,.18)}
+.layout{display:grid;grid-template-columns:286px minmax(0,1fr);gap:18px;align-items:start}
+.sidebar{display:grid;gap:14px;position:sticky;top:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.progress-card{padding:18px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--muted);font-weight:700}
+.progress-title{display:flex;align-items:baseline;gap:8px;margin:7px 0 10px}
+.progress-title b{font-size:30px;line-height:1;color:var(--accent);letter-spacing:-.03em}
+.progress-title span{font-size:13px;color:var(--muted)}
+.progress-bar{height:9px;border-radius:99px;background:#eee7dc;overflow:hidden}
+.progress-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),#c66a4f);border-radius:inherit;transition:width .35s ease}
+.progress-meta{display:flex;justify-content:space-between;gap:10px;margin-top:10px;color:var(--muted);font-size:12px}
+.progress-meta b{color:var(--ok)}
+.sheet-card{padding:16px}
+.sheet-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:10px}
+.sheet-head b{font-size:15px}
+.sheet-head span{font-size:11px;color:var(--muted)}
+.nav-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.nav-btn{height:34px;border:1px solid var(--line);border-radius:10px;background:#fffdf9;cursor:pointer;color:var(--muted);font-size:12px;font-weight:700;transition:.15s ease;position:relative}
+.nav-btn:hover{border-color:#b9aa99;color:var(--ink)}
+.nav-btn.current{box-shadow:0 0 0 2px var(--accent);border-color:var(--accent);color:var(--accent)}
+.nav-btn.correct{background:var(--ok-soft);border-color:#bfe0d0;color:var(--ok)}
+.nav-btn.wrong{background:var(--bad-soft);border-color:#efc4c2;color:var(--bad)}
+.nav-btn.partial{background:var(--warn-soft);border-color:#efd5a6;color:var(--warn)}
+.nav-btn.draft:after{content:"";position:absolute;right:4px;top:4px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.nav-btn.correct.current,.nav-btn.wrong.current,.nav-btn.partial.current{box-shadow:0 0 0 2px var(--accent)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:5px 8px;margin:12px 0 12px;font-size:11px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:8px;height:8px;border-radius:3px;display:inline-block}
+.clear-set{width:100%;border:1px dashed var(--line-strong);border-radius:10px;background:transparent;padding:8px;color:var(--muted);cursor:pointer;font-size:12px}
+.clear-set:hover{background:#faf4eb;color:var(--accent)}
+.question-column{min-width:0;scroll-margin-top:14px}
+.question-card{padding:26px;position:relative}
+.question-topline{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+.badges{display:flex;flex-wrap:wrap;gap:7px}
+.type-chip,.auto-chip{display:inline-flex;align-items:center;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;letter-spacing:.04em}
+.type-chip{background:var(--accent-soft);color:var(--accent-dark)}
+.type-chip.multiple{background:var(--blue-soft);color:var(--blue)}
+.type-chip.tf{background:#f3edfb;color:#6c4c90}
+.type-chip.open{background:#f6eedf;color:#8b6325}
+.auto-chip{background:#eef2f3;color:#5f6b73}
+.question-index{font-size:12px;color:var(--muted);white-space:nowrap;padding-top:4px}
+.question-index b{font-size:17px;color:var(--ink)}
+.stem{font-size:20px;line-height:1.55;margin:0 0 20px;letter-spacing:.01em;color:#1f2a30}
+.options{display:grid;gap:10px;margin:0 0 20px}
+.option{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);background:var(--paper-2);border-radius:13px;padding:12px 14px;cursor:pointer;transition:.16s ease;position:relative}
+.option:hover{border-color:#c4b5a4;background:#fff}
+.option input{position:absolute;opacity:0;pointer-events:none}
+.option-key{width:28px;height:28px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;background:#eee7dc;color:#66594b;font-size:13px;font-weight:700}
+.option-text{flex:1;min-width:0;padding-top:1px}
+.option.selected{border-color:var(--blue);background:var(--blue-soft);box-shadow:inset 0 0 0 1px rgba(49,92,133,.16)}
+.option.selected .option-key{background:var(--blue);color:#fff}
+.option.correct-choice{border-color:#9ecdb8;background:var(--ok-soft)}
+.option.correct-choice .option-key{background:var(--ok);color:#fff}
+.option.wrong-choice{border-color:#e2aaa6;background:var(--bad-soft)}
+.option.wrong-choice .option-key{background:var(--bad);color:#fff}
+.option input:disabled + .option-key{cursor:default}
+.results-note{font-size:12px;color:var(--muted);margin-top:7px}
+.source-material{border-left:4px solid var(--gold);background:#faf5e9;border-radius:0 13px 13px 0;padding:15px 17px;margin:0 0 18px}
+.source-material .kicker{font-size:11px;font-weight:700;color:#8b6325;letter-spacing:.12em;margin-bottom:7px}
+.source-material p{margin:0 0 8px;font-size:14px;line-height:1.72}
+.prompt-list{display:grid;gap:7px;margin-top:12px}
+.prompt-item{background:rgba(255,255,255,.55);border:1px solid rgba(185,130,46,.18);border-radius:10px;padding:8px 10px;font-size:14px}
+.writing-box{margin:0 0 18px}
+.writing-box label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:7px;letter-spacing:.04em}
+.writing-box textarea{width:100%;min-height:150px;resize:vertical;border:1px solid var(--line-strong);border-radius:13px;background:#fffefa;padding:13px 14px;line-height:1.7;color:var(--ink);transition:.16s ease}
+.writing-box.analysis textarea{min-height:240px}
+.writing-box textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(49,92,133,.08)}
+.writing-box textarea:disabled{background:#f7f4ee;color:#4f5b63;opacity:1}
+.hint-row{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:var(--muted);margin-top:6px}
+.answer-actions{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin-top:8px}
+.btn{border:1px solid transparent;border-radius:11px;padding:10px 16px;cursor:pointer;transition:.16s ease;font-weight:700;font-size:14px;background:#fff}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:disabled{opacity:.42;cursor:not-allowed;transform:none}
+.btn.primary{background:var(--accent);color:#fff;box-shadow:0 7px 16px rgba(159,63,50,.16)}
+.btn.primary:hover:not(:disabled){background:var(--accent-dark)}
+.btn.ghost{border-color:var(--line-strong);color:var(--ink)}
+.btn.ghost:hover{border-color:#b9aa99;background:#faf5ec}
+.btn.small{padding:7px 11px;font-size:12px;border-radius:9px}
+.action-note{font-size:12px;color:var(--muted)}
+.feedback{margin-top:20px;border:1px solid var(--line);border-radius:15px;padding:17px 18px;background:#fcfaf6;animation:reveal .22s ease}
+@keyframes reveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.feedback.correct{border-color:#b9ddcb;background:var(--ok-soft)}
+.feedback.partial{border-color:#efd2a3;background:var(--warn-soft)}
+.feedback.wrong{border-color:#edc2bf;background:var(--bad-soft)}
+.feedback-head{display:flex;align-items:flex-start;gap:11px;flex-wrap:wrap}
+.feedback-icon{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:0 0 auto;background:rgba(38,50,56,.09);font-weight:800;font-size:16px}
+.feedback.correct .feedback-icon{background:var(--ok);color:#fff}
+.feedback.partial .feedback-icon{background:var(--warn);color:#fff}
+.feedback.wrong .feedback-icon{background:var(--bad);color:#fff}
+.feedback h3{font-size:17px;margin:1px 0 0;line-height:1.35}
+.coverage{margin:2px 0 0;color:var(--muted);font-size:12px}
+.answer-line{display:flex;flex-wrap:wrap;gap:8px 14px;margin:12px 0 0;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.56);font-size:13px}
+.answer-line b{color:#384750}
+.answer-line .good{color:var(--ok);font-weight:700}
+.answer-line .bad{color:var(--bad);font-weight:700}
+.explain-block{margin-top:13px;padding-top:12px;border-top:1px solid rgba(75,80,80,.1)}
+.block-label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.12em;margin-bottom:5px}
+.explain-block p{margin:0;font-size:14px;line-height:1.75}
+.keypoint-panel{margin-top:13px;padding:12px;border-radius:11px;background:rgba(255,255,255,.55)}
+.kp-chips{display:flex;flex-wrap:wrap;gap:7px}
+.kp-chip{font-size:11px;border-radius:999px;padding:5px 9px;border:1px solid #d9d4cb;background:#f5f2eb;color:#6b7277}
+.kp-chip.hit{border-color:#a9d3bd;background:#e7f5ee;color:#1c6a4e}
+.kp-chip.miss{border-color:#e4c5b9;background:#fbefea;color:#9a4c3e}
+.auto-note{font-size:12px;color:var(--muted);margin:10px 0 0}
+.manual-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+.manual-btn{border:1px solid var(--line-strong);border-radius:9px;background:#fff;padding:7px 10px;cursor:pointer;font-size:12px;font-weight:700;color:#566068}
+.manual-btn:hover{border-color:#b5a696}
+.manual-btn.active.correct{border-color:var(--ok);background:var(--ok);color:#fff}
+.manual-btn.active.review{border-color:var(--bad);background:var(--bad);color:#fff}
+.reference{margin-top:14px;border:1px solid rgba(80,83,77,.13);border-radius:12px;background:rgba(255,255,255,.68);overflow:hidden}
+.reference summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.reference summary::-webkit-details-marker{display:none}
+.reference summary:after{content:"展开";font-size:11px;color:var(--muted);font-weight:400}
+.reference[open] summary:after{content:"收起"}
+.reference-body{padding:0 14px 13px;border-top:1px solid rgba(80,83,77,.09)}
+.reference-body p{margin:10px 0 0;font-size:13.5px;line-height:1.76}
+.reference-body ul{margin:10px 0 0;padding-left:1.25em}
+.reference-body li{margin:6px 0;font-size:13.5px;line-height:1.72}
+.reference-body strong{color:#2f464a}
+.ref-section + .ref-section{margin-top:15px;padding-top:12px;border-top:1px dashed rgba(80,83,77,.18)}
+.ref-section h4{margin:0 0 2px;font-size:14px;color:var(--blue)}
+.bottom-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.bottom-nav .btn{min-width:112px}
+.bottom-status{font-size:12px;color:var(--muted);text-align:center}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:#2e211d;color:#fff;padding:9px 15px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.2s ease;z-index:50;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.footer-note{margin-top:18px;text-align:center;color:#81786f;font-size:11px}
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr}
+  .sidebar{position:static;grid-template-columns:1fr 1.35fr}
+  .nav-grid{grid-template-columns:repeat(9,1fr)}
+  .progress-card,.sheet-card{padding:14px}
+}
+@media (max-width:640px){
+  .header-inner{padding:17px 16px;align-items:flex-start}
+  .brand h1{font-size:19px}
+  .header-note{display:none}
+  .page-shell{padding:12px 12px 34px}
+  .set-tab{min-width:165px}
+  .sidebar{grid-template-columns:1fr}
+  .nav-grid{grid-template-columns:repeat(9,1fr)}
+  .question-card{padding:18px 15px 17px;border-radius:15px}
+  .stem{font-size:17px;margin-bottom:16px}
+  .question-topline{gap:10px}
+  .question-index{font-size:11px}
+  .option{padding:10px 11px;gap:10px;border-radius:11px}
+  .option-key{width:25px;height:25px}
+  .btn{padding:9px 13px}
+  .bottom-nav .btn{min-width:96px}
+  .feedback{padding:14px 13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">菜</div>
+      <div>
+        <h1>菜肴文化 · 互动练习</h1>
+        <small>选择判断 · 输入作答 · 即时解析</small>
+      </div>
+    </div>
+    <div class="header-note">离线可用 · 自动保存进度</div>
+  </div>
+</header>
+<main class="page-shell">
+  <nav class="set-tabs" id="setTabs" aria-label="试卷切换"></nav>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <section class="question-column" id="questionPanel" aria-live="polite"></section>
+  </div>
+  <div class="footer-note">自动判定用于即时练习反馈；文字题的“关键词覆盖”不等同于人工阅卷，可结合参考答案自评。</div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const QUIZ_DATA = {"meta":{"title":"菜肴文化互动练习","version":1},"sets":[{"id":"set1","title":"第一套","subtitle":"先秦至宋为主","questions":[{"id":"set1-single-1","globalNumber":1,"localNumber":1,"type":"single","typeLabel":"单项选择题","stem":"根据原文，人类最早用来加工熟食的烹饪方法是（ ）。","options":["蒸","煮","烧","烤"],"answer":[2],"explanation":"原文明确说“烧制食肴……是人类运用最早的熟制方法”；烤利用火焰外侧的辐射热，出现逻辑上晚于直接投入火堆的烧。"},{"id":"set1-single-2","globalNumber":2,"localNumber":2,"type":"single","typeLabel":"单项选择题","stem":"我国先民进入陶烹时期、严格意义上的烹饪开始于哪一文化遗址发现陶鼎之后？（ ）","options":["河姆渡文化","磁山文化","仰韶文化","良渚文化"],"answer":[1],"explanation":"磁山文化遗址距今约 8000—7500 年，发现陶鼎，标志陶烹时期和严格意义烹饪的开始。"},{"id":"set1-single-3","globalNumber":3,"localNumber":3,"type":"single","typeLabel":"单项选择题","stem":"认为“蒸”是东方饮食文化区别于西方饮食文化的重要方法、具有划时代象征意义的学者是（ ）。","options":["王仁湘","袁枚","忽思慧","陶谷"],"answer":[0],"explanation":"王仁湘认为“蒸”是东方饮食文化区别于西方饮食文化的重要烹饪方法与划时代象征。"},{"id":"set1-single-4","globalNumber":4,"localNumber":4,"type":"single","typeLabel":"单项选择题","stem":"原文指出，早期人们自己加工的调味品通常被认为是（ ）。","options":["盐","糖","梅","酱"],"answer":[0],"explanation":"原文指出，史前调味品多采自自然，一般认为早期人们自己加工的调味品是食盐。"},{"id":"set1-single-5","globalNumber":5,"localNumber":5,"type":"single","typeLabel":"单项选择题","stem":"我国历史上第一篇烹饪理论文章是（ ）。","options":["《吕氏春秋·本味篇》","《食疗本草》","《齐民要术》","《随园食单》"],"answer":[0],"explanation":"《本味篇》借伊尹之口总结早期烹饪实践，是我国历史上第一篇烹饪理论文章。"},{"id":"set1-single-6","globalNumber":6,"localNumber":6,"type":"single","typeLabel":"单项选择题","stem":"掌管周王饮食的最高长官是（ ）。","options":["庖人","内饔","外饔","膳夫"],"answer":[3],"explanation":"膳夫是掌管周王饮食的最高长官，负责膳、馐、珍、酱等。"},{"id":"set1-single-7","globalNumber":7,"localNumber":7,"type":"single","typeLabel":"单项选择题","stem":"西周时期，对牲畜宰割分类中较细的分法称为（ ）。","options":["豚解","体解","肆解","牛解"],"answer":[1],"explanation":"西周对牲畜宰割的大分法为“豚解”，细分法为“体解”。"},{"id":"set1-single-8","globalNumber":8,"localNumber":8,"type":"single","typeLabel":"单项选择题","stem":"汉代“脍”类菜肴是仅次于哪一大类菜肴的品种？（ ）","options":["羹","炙","脯","菹"],"answer":[1],"explanation":"汉代“脍”类菜肴仅次于“炙”类；马王堆遣册载有牛脍、羊脍、鹿脍、鱼脍等。"},{"id":"set1-single-9","globalNumber":9,"localNumber":9,"type":"single","typeLabel":"单项选择题","stem":"《齐民要术》记录菜肴制作的“三段式”中，第三部分是（ ）。","options":["使用的各种原料","刀工与加热烹制","成品的进食方法与风味特点","原料的储藏与运输"],"answer":[2],"explanation":"三段式依次为：使用的原料；刀工、加热等处理工艺；成品进食方法与风味特点。"},{"id":"set1-single-10","globalNumber":10,"localNumber":10,"type":"single","typeLabel":"单项选择题","stem":"综观隋唐史料，当时从宫廷到民间最受欢迎的菜肴是（ ）。","options":["羹","炙","脍","鲊"],"answer":[2],"explanation":"隋唐宫廷到民间最受欢迎的是“脍品”，唐代尤其著名。"},{"id":"set1-multiple-1","globalNumber":11,"localNumber":1,"type":"multiple","typeLabel":"多项选择题","stem":"下列关于原始社会至商周饮食的表述，正确的有（ ）。","options":["采集是旧石器时代人类获取食物的重要方法","大汶口文化遗址表明猪、狗、牛、鸡已成为普遍饲养的家畜","“石上燔肉”是石烹的典型代表，即今天所说的“石板烧”","商代青铜鼎仍只是普通炊煮器，尚未具有礼制意义"],"answer":[0,1,2],"explanation":"商代青铜鼎已不只是炊煮器，而成为礼乐制度、贵族身份和统治权力的象征，D 错。"},{"id":"set1-multiple-2","globalNumber":12,"localNumber":2,"type":"multiple","typeLabel":"多项选择题","stem":"下列关于周代饮食制度的表述，正确的有（ ）。","options":["周代八珍按现代标准全部都能算作菜肴","“九鼎八簋”中的鼎与簋分别关联菜肴和饭食","用豆盛菜时，天子、公爵、诸侯、上大夫、下大夫分别为 26、16、12、8、6 种","《楚辞》所收屈原作品反映了东周长江中游楚国的筵席情况"],"answer":[1,2,3],"explanation":"周代八珍按现代标准只有五种可算菜肴，A 错；B、C、D 均符合原文。"},{"id":"set1-multiple-3","globalNumber":13,"localNumber":3,"type":"multiple","typeLabel":"多项选择题","stem":"关于汉代菜肴与饮食交流，下列表述正确的有（ ）。","options":["貊炙是烤全羊、全猪一类的菜肴，传自西域或北方少数民族","汉灵帝和京师贵胄喜爱的胡食主要采用“蒸”法","“五侯鲭”是汉成帝时广为人所向往的佳肴","鲊以鱼、肉类原料制作，菹以蔬菜类原料制作，二者都属盐腌类"],"answer":[0,2,3],"explanation":"胡食主要采用“烤”法，不是“蒸”，B 错；其余三项正确。"},{"id":"set1-multiple-4","globalNumber":14,"localNumber":4,"type":"multiple","typeLabel":"多项选择题","stem":"下列对《齐民要术》的表述，正确的有（ ）。","options":["它是当时世界农业科学文化史上第一部保存完整、较有系统的农业科技专著","它记录菜肴时形成“原料—加工烹制—成品特点”的三段式","它所记酒在烹调鱼、肉、蛤、鳖时能起去腥膻作用","北朝时期其记载的糖主要为蔗糖"],"answer":[0,1,2],"explanation":"北朝所用糖主要为麦芽糖，不是蔗糖，D 错。"},{"id":"set1-multiple-5","globalNumber":15,"localNumber":5,"type":"multiple","typeLabel":"多项选择题","stem":"关于隋唐菜肴文化，下列表述正确的有（ ）。","options":["烧尾宴具有烹调方法推陈出新、款式标新立异、原料丰富多彩等特点","“热洛河”与取鲜鹿血煎鹿肠有关","梵正以多种食物原料拼成“辋川图小样”","“饤食”主要流行于普通百姓，以满足日常食用为主"],"answer":[0,1,2],"explanation":"“饤食”多供观赏且多为御用之品，并非普通百姓日常食用，D 错。"},{"id":"set1-tf-1","globalNumber":16,"localNumber":1,"type":"tf","typeLabel":"判断题","stem":"“民以食为天”揭示饮食与人类生存的关系，《汉书·食货志》中有相关表述。（ ）","options":["√ 正确","× 错误"],"answer":[0],"explanation":"符合饮食与生存关系及文献出处。"},{"id":"set1-tf-2","globalNumber":17,"localNumber":2,"type":"tf","typeLabel":"判断题","stem":"西安半坡和姜寨遗址表明，仰韶人除渔猎、采集外，已经开始从事农耕生产。（ ）","options":["√ 正确","× 错误"],"answer":[0],"explanation":"半坡、姜寨出土渔猎和农具，说明农耕已经出现。"},{"id":"set1-tf-3","globalNumber":18,"localNumber":3,"type":"tf","typeLabel":"判断题","stem":"陶鼎是我国煮、炖、熬、焖等方法产生的基础，对“羹”类菜肴制作作用很大。（ ）","options":["√ 正确","× 错误"],"answer":[0],"explanation":"陶鼎与煮、炖、熬、焖及羹类制作关系密切。"},{"id":"set1-tf-4","globalNumber":19,"localNumber":4,"type":"tf","typeLabel":"判断题","stem":"按现代标准，“周代八珍”八种全部都可以算作菜肴。（ ）","options":["√ 正确","× 错误"],"answer":[1],"explanation":"按现代标准，八珍中可算作菜肴的是炮豚、擣珍、渍、为熬、肝膋，共五种。"},{"id":"set1-tf-5","globalNumber":20,"localNumber":5,"type":"tf","typeLabel":"判断题","stem":"《吕氏春秋·本味篇》既论用水、用火、调味，也论动物原料性味、感官评价和原料选择。（ ）","options":["√ 正确","× 错误"],"answer":[0],"explanation":"《本味篇》的内容涵盖用水、用火、调味、原料性味、感官标准和选料。"},{"id":"set1-tf-6","globalNumber":21,"localNumber":6,"type":"tf","typeLabel":"判断题","stem":"“五谷为养，五果为助，五畜为益，五菜为充”的配膳原则见于《黄帝内经·素问》。（ ）","options":["√ 正确","× 错误"],"answer":[0],"explanation":"该配膳原则见《黄帝内经·素问》。"},{"id":"set1-tf-7","globalNumber":22,"localNumber":7,"type":"tf","typeLabel":"判断题","stem":"汉代胡食中的胡饼、胡饭及胡人风格菜肴，其烹饪方法主要是“烤”。（ ）","options":["√ 正确","× 错误"],"answer":[0],"explanation":"胡饼、胡饭等主要采用烤法。"},{"id":"set1-tf-8","globalNumber":23,"localNumber":8,"type":"tf","typeLabel":"判断题","stem":"马王堆汉简中的“濯”与今天的“烩”意义完全一致。（ ）","options":["√ 正确","× 错误"],"answer":[1],"explanation":"原文说“濯”的意义与当今“烩”并不完全一致。"},{"id":"set1-tf-9","globalNumber":24,"localNumber":9,"type":"tf","typeLabel":"判断题","stem":"《齐民要术》时代，古时油炸称为“煎”，油炒称为“消”。（ ）","options":["√ 正确","× 错误"],"answer":[0],"explanation":"古时油炸称“煎”，油炒称“消”；“煎包”即现代炸鱼。"},{"id":"set1-tf-10","globalNumber":25,"localNumber":10,"type":"tf","typeLabel":"判断题","stem":"烧尾宴具有烹调方法推陈出新、菜肴款式标新立异、原料丰富多彩三个特点。（ ）","options":["√ 正确","× 错误"],"answer":[0],"explanation":"三项均为原文概括的烧尾宴特点。"},{"id":"set1-term-1","globalNumber":26,"localNumber":1,"type":"term","typeLabel":"名词解释","stem":"请解释：石烹","referenceHtml":"<p><strong>石烹</strong>：原始烹饪方式之一，指利用烧热的石块加工食物。“石上燔肉”是典型代表，即今天的“石板烧”；但石板烧只是多种石烹形式中的一种。</p>","keypoints":[{"label":"热源：石块加热","aliases":["石块","石头","石板","烧热"]},{"label":"典型代表：石上燔肉／石板烧","aliases":["石上燔肉","石板烧"]},{"label":"石烹形式多样","aliases":["多种形式","不限于","只是其中","形式之一"]}],"passRatio":0.6},{"id":"set1-term-2","globalNumber":27,"localNumber":2,"type":"term","typeLabel":"名词解释","stem":"请解释：周代八珍","referenceHtml":"<p><strong>周代八珍</strong>：又称“珍用八物”，是周天子膳食中的八种名贵食品，见于《周礼·天官·膳夫》相关记载。八珍多为饭菜合一的馔馐；按现代标准，能算作菜肴的有炮豚、擣珍、渍、为熬、肝膋五种。</p>","keypoints":[{"label":"周代／周天子","aliases":["周代","周天子","周王"]},{"label":"八种名贵食品","aliases":["珍用八物","八种名贵","八珍"]},{"label":"菜品实例","aliases":["炮豚","擣珍","肝膋","为熬"]},{"label":"按现代标准五种","aliases":["五种","五类"]},{"label":"饭菜合一","aliases":["饭菜合一","馔馐"]}],"passRatio":0.6},{"id":"set1-term-3","globalNumber":28,"localNumber":3,"type":"term","typeLabel":"名词解释","stem":"请解释：貊炙","referenceHtml":"<p><strong>貊炙</strong>：古代一种烤炙方法，通常指烤全羊、全猪等，传自西域或北方少数民族。其法将整只牲畜烤熟，众人围坐，各自用刀割食；《释名·释饮食》有相关解释。</p>","keypoints":[{"label":"烤全羊／全猪","aliases":["烤全羊","全羊","烤全猪","全猪"]},{"label":"西域或北方少数民族来源","aliases":["西域","北方","少数民族"]},{"label":"整只烤制","aliases":["整只","整只牲畜","整体"]},{"label":"各自用刀割食","aliases":["刀割","用刀割","各自"]}],"passRatio":0.6},{"id":"set1-term-4","globalNumber":29,"localNumber":4,"type":"term","typeLabel":"名词解释","stem":"请解释：五侯鲭","referenceHtml":"<p><strong>五侯鲭</strong>：汉成帝时期广为人们向往的佳肴，是汉代豪华宴席与奢侈饮食风气的典型代表，反映王侯贵族宴饮的精美与奢靡。</p>","keypoints":[{"label":"汉成帝时期","aliases":["汉成帝","汉代"]},{"label":"佳肴名菜","aliases":["佳肴","名菜","美味"]},{"label":"豪华奢侈／贵族宴饮","aliases":["奢侈","豪华","贵族","王侯"]}],"passRatio":0.6},{"id":"set1-term-5","globalNumber":30,"localNumber":5,"type":"term","typeLabel":"名词解释","stem":"请解释：辋川图小样","referenceHtml":"<p><strong>辋川图小样</strong>：唐代比丘尼梵正创制的花色冷盘。她以鲊、鲈脍、脯、盐酱、瓜蔬等拼摆成景物，按二十人各装一景，合成王维《辋川图》的二十景，把绘画艺术与菜肴制作技艺巧妙结合。</p>","keypoints":[{"label":"梵正／比丘尼","aliases":["梵正","比丘尼"]},{"label":"王维《辋川图》","aliases":["王维","辋川图"]},{"label":"食物原料拼成景物","aliases":["食物","原料","拼摆","冷盘","花色"]},{"label":"二十景／二十人","aliases":["二十景","二十人","20景"]},{"label":"绘画与烹饪结合","aliases":["绘画","艺术","结合"]}],"passRatio":0.6},{"id":"set1-short-1","globalNumber":31,"localNumber":1,"type":"short","typeLabel":"简答题","stem":"简述原始人类烹饪方法由生食到熟制的发展过程，并列举石烹、陶烹的重要标志。","referenceHtml":"<ul><li>原始人类经历“生食—发现熟食—发明创造熟制方法”的渐进过程。</li><li>早期以采集、渔猎获取食物；旧石器时代采集具有重要生存意义。</li><li><strong>烧</strong>是把猎获物直接投入火堆烧熟，是最早的熟制方法；<strong>烤</strong>是把食物架在火焰外侧，利用辐射热加热。</li><li>石烹以“石上燔肉”为代表，即石板烧，但石烹形式并不限于石板烧。</li><li>距今约 8000—7500 年的磁山文化遗址发现陶鼎，标志进入陶烹时期，严格意义的烹饪由此开始；陶鼎也是羹类等菜肴的重要基础。</li><li>此后蒸法发展，成为东方饮食文化的重要特色；早期人工加工调味品以盐为代表。</li></ul>","keypoints":[{"label":"生食—熟食—熟制","aliases":["生食","熟食","熟制"]},{"label":"采集与渔猎","aliases":["采集","渔猎"]},{"label":"烧是最早熟制法","aliases":["烧熟","火堆","最早"]},{"label":"烤用辐射热","aliases":["烤","辐射"]},{"label":"石烹／石板烧","aliases":["石烹","石上燔肉","石板烧"]},{"label":"磁山陶鼎／陶烹","aliases":["磁山","陶鼎","陶烹"]},{"label":"蒸与盐","aliases":["蒸","盐"]}],"passRatio":0.55},{"id":"set1-short-2","globalNumber":32,"localNumber":2,"type":"short","typeLabel":"简答题","stem":"《吕氏春秋·本味篇》从哪些方面总结了我国早期烹饪实践？","referenceHtml":"<ul><li><strong>理论地位</strong>：借伊尹之口总结早期烹饪实践，是我国历史上第一篇烹饪理论文章。</li><li><strong>技术总结</strong>：系统论述用水、用火、调味等基本环节。</li><li><strong>原料性味</strong>：指出水居者腥、肉攫者臊、草食者膻，要求烹饪先去除原料异味。</li><li><strong>感官标准</strong>：提出“久而不弊，熟而不烂，甘而不哝，酸而不酷，咸而不减，辛而不烈，淡而不薄，肥而不餱”，强调味感和谐。</li><li><strong>选料与物产</strong>：总结原料选择经验，介绍各地原料和地方特产，为研究先秦烹饪原料提供重要资料。</li></ul>","keypoints":[{"label":"第一篇烹饪理论文章","aliases":["第一篇","理论文章","本味篇"]},{"label":"借伊尹立论","aliases":["伊尹"]},{"label":"用水、用火、调味","aliases":["用水","用火","调味"]},{"label":"动物性味","aliases":["水居者腥","肉攫者臊","草食者膻","腥","臊","膻"]},{"label":"感官与味感和谐","aliases":["久而不弊","熟而不烂","甘而不哝","味感","和谐"]},{"label":"选料与地方特产","aliases":["选料","原料选择","特产"]}],"passRatio":0.55},{"id":"set1-short-3","globalNumber":33,"localNumber":3,"type":"short","typeLabel":"简答题","stem":"汉代菜肴发展有哪些主要特点？张骞出使西域后，饮食交流出现了哪些新现象？","referenceHtml":"<ul><li><strong>四大特点</strong>：肴馔精美、丰富多彩；用料广泛、选料严格；技法众多、烹调精湛；市场发达、菜肴遍地。</li><li><strong>胡食传入</strong>：张骞出使西域促进物产和饮食交流，胡饼、胡饭及胡人风格菜肴受到汉灵帝和京师贵胄喜爱。</li><li><strong>技法特征</strong>：胡食主要采用烤法；貊炙即烤全羊、全猪一类，体现北方和西域民族烤炙习惯及用刀割食方式。</li><li><strong>品类与市场</strong>：脍仅次于炙，五侯鲭代表豪华宴饮，鲊、菹、豆豉、鱁鮧等丰富；饭馆、酒肆、小吃店兴盛，公宴诗反映宴饮成风。</li></ul>","keypoints":[{"label":"精美丰富","aliases":["精美","丰富"]},{"label":"用料广泛、选料严格","aliases":["用料广泛","选料严格"]},{"label":"技法众多、烹调精湛","aliases":["技法","烹调精湛","技艺"]},{"label":"市场发达、菜肴遍地","aliases":["市场发达","菜肴遍地","酒肆","饭馆"]},{"label":"张骞与胡食","aliases":["张骞","西域","胡食"]},{"label":"烤法／胡饼／貊炙","aliases":["烤","胡饼","胡饭","貊炙"]},{"label":"脍、五侯鲭、鲊、菹","aliases":["脍","五侯鲭","鲊","菹"]}],"passRatio":0.55},{"id":"set1-short-4","globalNumber":34,"localNumber":4,"type":"short","typeLabel":"简答题","stem":"简述《齐民要术》在中国菜肴文化史上的地位及其主要内容。","referenceHtml":"<ul><li><strong>地位</strong>：公认的世界农业科学文化史上第一部保存完整、较有系统的农业科技专著，也是菜肴技术理论化的重要标志。</li><li><strong>资料来源</strong>：既记录庄园饮食，也吸收民间经验，体现“爰及歌谣，询之老成，验之行事”。</li><li><strong>记录体例</strong>：形成“原料—刀工加热等工艺—成品风味与食法”的三段式，使菜肴制作便于传播和检验。</li><li><strong>技术内容</strong>：记载酒、醋、豉、糖、齑等调味品及煮、蒸、熬、煎、消、炮、炙等技法，并以“损”等法处理原料。</li><li><strong>素菜贡献</strong>：卷九设素食专节，素菜少腻多鲜、淡雅清爽，“素食法”具有划时代意义。</li></ul>","keypoints":[{"label":"第一部完整农业科技专著","aliases":["第一部","保存完整","农业科技"]},{"label":"庄园与民间经验","aliases":["庄园","民间","歌谣","老成"]},{"label":"三段式记录","aliases":["三段式","加工烹制","成品"]},{"label":"酒醋豉糖齑","aliases":["麦芽糖","酒","醋","豉","糖","齑"]},{"label":"煎消炮炙等技法","aliases":["煎","消","炙","煮","蒸"]},{"label":"素食法划时代意义","aliases":["素食","素菜","划时代"]}],"passRatio":0.55},{"id":"set1-short-5","globalNumber":35,"localNumber":5,"type":"short","typeLabel":"简答题","stem":"宋代菜肴发展有哪三大特点？请结合具体史实简要说明。","referenceHtml":"<ul><li><strong>技法与品种集成</strong>：在长期积累基础上，宋代技法变化多样、品种空前丰富，出现炸、炒、炙、煮、蒸、烤、煎、煨等二三十种名称，运用各得其妙。</li><li><strong>分工精细与市场发达</strong>：大型食店、贵族厨房规模扩大，从厨人员增多，出现正店、脚店、风味食店和“厨司”等专业分工；汴梁饮食店、酒店数量突出。</li><li><strong>制作与宴席艺术提高</strong>：花色菜、冷菜拼盘和食品雕刻广泛运用，出现大型豪华宴席；《武林旧事》所记一桌近 200 种食品即其缩影。</li><li><strong>补充说明</strong>：羊肉在畜禽菜中最多，南方水产突出；蟹酿橙等体现酿制巧思；素食、汤羹和食疗亦同步发展。</li></ul>","keypoints":[{"label":"技法与品种集成","aliases":["二三十","技法","品种"]},{"label":"分工精细／厨司","aliases":["分工","精细","厨司"]},{"label":"市场发达／正店脚店","aliases":["市场发达","正店","脚店","餐饮市场"]},{"label":"宴席艺术提高","aliases":["花色","冷菜","雕刻","宴席"]},{"label":"代表例证","aliases":["武林旧事","200","羊肉","蟹酿橙"]}],"passRatio":0.55},{"id":"set1-analysis-1","globalNumber":36,"localNumber":1,"type":"analysis","typeLabel":"分析题","stem":"阅读下列材料并回答问题。","material":["材料一：周代以礼制规范饮食，设膳夫掌管周王饮食，形成“周代八珍”“列鼎而食”等制度性、等级性饮食现象；同时，《吕氏春秋·本味篇》开始总结用水、用火、调味及原料选择经验。","材料二：汉代张骞出使西域后，物产和饮食交流扩大，胡饼、胡饭等“胡食”及貊炙进入中原；魏晋南北朝时期，战乱和人口迁徙推动南北菜肴交流，佛教斋食素馔又与中华传统素食结合；隋唐出现烧尾宴、遊宴、花式菜和大量食疗著作；宋代则形成技法集成、专业分工、风味饭店兴盛和宴席艺术提高的局面。"],"subprompts":["1. 根据材料，概括推动中国古代菜肴发展的主要因素。","2. 结合材料，分析中国古代菜肴发展体现了怎样的历史趋势。","3. 从“技术—经济—文化”的关系出发，谈谈你对宋代菜肴发展特点的认识。 ---"],"referenceHtml":"<section class=\"ref-section\"><h4>推动中国古代菜肴发展的主要因素</h4><ul><li><strong>礼制与政治制度</strong>：周代以礼制规范饮食，宫廷官署和等级制度推动菜品分类、宴席规格及烹饪管理走向制度化。</li><li><strong>民族交流与人口迁移</strong>：张骞出使西域带来胡食、物产；魏晋战乱与人口南迁推动南北菜系、民族风味交流融合。</li><li><strong>宗教文化</strong>：佛教传播使斋食素馔与传统素食结合，为素菜体系奠基。</li><li><strong>农业、器具与技术进步</strong>：陶器、青铜刀具、炉灶等技术改进，以及稻、麦、蔬果、畜禽、水产等原料开发，为菜肴创新提供物质基础。</li><li><strong>城市经济与市场</strong>：宋代城市商业、食店酒肆和市场分工扩大，把菜肴生产推向专业化和商品化。</li><li><strong>医学与养生观念</strong>：《黄帝内经》及隋唐食疗著作把膳食平衡、食治食养纳入菜肴功能。</li><li><strong>文学艺术与文人趣味</strong>：诗赋记录菜肴，游宴、文宴、花色菜提升菜肴的审美与文化表达。</li></ul></section><section class=\"ref-section\"><h4>中国古代菜肴发展的历史趋势</h4><ul><li><strong>由生存到审美</strong>：从采集、烧熟满足温饱，逐步发展为讲究色、香、味、形、器及文化意境。</li><li><strong>由简单到复杂</strong>：原料由野生到养殖种植，技法由烧、烤扩展到煮、蒸、脍、炙、煎、炒、爆、溜、汆等体系。</li><li><strong>由地域到融合</strong>：胡汉、南北、宫廷民间相互交流，形成多元风味与地方菜系。</li><li><strong>由经验到理论</strong>：从《本味篇》的技艺总结，到《齐民要术》《饮膳正要》《随园食单》等系统著述。</li><li><strong>由宫廷贵族向市肆民间扩展</strong>：宋以后餐饮市场、专业厨师和大众食店发展，使菜肴创新更广泛。</li><li><strong>由单一饮食到综合文化</strong>：饮食与礼制、宗教、医学、文学、绘画、审美相结合。</li></ul></section><section class=\"ref-section\"><h4>“技术—经济—文化”关系下认识宋代菜肴</h4><ul><li><strong>技术是基础</strong>：前代积累和宋代厨艺分工使烹调方法集成；刀工、火候、拼摆、雕刻等为菜品创新提供可能。</li><li><strong>经济是动力</strong>：城市繁荣和餐饮市场扩大，推动食店分层、专业岗位形成和菜品商品化；“正店”“脚店”与各类风味食店是直接表现。</li><li><strong>文化是提升器</strong>：文人宴饮、书画审美和节令习俗提高菜肴的造型、命名与宴席设计水平，使冷盘、花色菜和宴席艺术突破。</li><li><strong>三者相互反馈</strong>：市场提出需求，技术满足需求；文化提升要求，又反过来刺激技术和经营创新，最终使宋代菜肴呈现“技法集成—专业分工—艺术提高”的整体格局。</li></ul><p>---</p></section>","keypoints":[{"label":"礼制与政治制度","aliases":["礼制","政治制度","等级制度"]},{"label":"民族交流与人口迁移","aliases":["张骞","西域","民族交流","人口迁移","人口南迁"]},{"label":"宗教佛教","aliases":["佛教","宗教","素馔"]},{"label":"农业技术与原料","aliases":["农业","陶器","刀工","原料","技术"]},{"label":"城市经济与市场","aliases":["城市经济","市场","商业","食店","餐饮市场"]},{"label":"医学与养生","aliases":["医学","养生","食疗","黄帝内经"]},{"label":"文学艺术","aliases":["文学","艺术","诗赋","绘画","文人"]},{"label":"历史趋势：生存到审美","aliases":["生存","温饱","审美","色、香、味、形、器","色香味形器"]},{"label":"历史趋势：简单到复杂","aliases":["简单","复杂","技法"]},{"label":"历史趋势：地域到融合","aliases":["地域","融合","南北","胡汉"]},{"label":"历史趋势：经验到理论","aliases":["经验","理论","食书","著作"]},{"label":"历史趋势：宫廷到市肆民间","aliases":["宫廷","市肆","民间","大众"]},{"label":"历史趋势：单一到综合文化","aliases":["礼制","宗教","医学","文学","绘画"]},{"label":"技术是基础","aliases":["技术","刀工","火候","拼摆","雕刻"]},{"label":"经济是动力","aliases":["经济","市场","正店","脚店","商品化"]},{"label":"文化是提升器","aliases":["文化","文人","书画","审美","宴席艺术"]},{"label":"技术—经济—文化相互反馈","aliases":["相互","反馈","反作用","刺激"]}],"passRatio":0.55}]},{"id":"set2","title":"第二套","subtitle":"魏晋至清为主","questions":[{"id":"set2-single-1","globalNumber":1,"localNumber":1,"type":"single","typeLabel":"单项选择题","stem":"魏晋南北朝时期，哪一现象与中国素菜一派的发展基础关系最直接？（ ）","options":["佛教斋食素馔与传统素食结合","士大夫追求豪华住宅","北方人口大量南迁","酒曲酿造技术改进"],"answer":[0],"explanation":"佛教斋食素馔流行并与传统素食结合，奠定中国素菜一派的发展基础。"},{"id":"set2-single-2","globalNumber":2,"localNumber":2,"type":"single","typeLabel":"单项选择题","stem":"《齐民要术》中的“损”指的是（ ）。","options":["一种以油炸为主的烹调方法","把牛羊百叶或肾脏切碎、使其便于卷曲的原料处理方法","用盐、曲腌制鱼肉的储藏方法","用酒和醋去腥的调味方法"],"answer":[1],"explanation":"“损”不是独立烹调法，而是把牛羊百叶或肾脏切碎，使原料容易卷曲的处理法。"},{"id":"set2-single-3","globalNumber":3,"localNumber":3,"type":"single","typeLabel":"单项选择题","stem":"《晋书》提到的晋代南方名菜是（ ）。","options":["驼蹄羹、鹿唇、天鹅炙","蟹酿橙、山煮羊、茭白鲊","菰菜、莼羹、鲈鱼脍","五侯鲭、热洛河、浑羊殁忽"],"answer":[2],"explanation":"《晋书》所载晋代南方名菜为菰菜、莼羹、鲈鱼脍。"},{"id":"set2-single-4","globalNumber":4,"localNumber":4,"type":"single","typeLabel":"单项选择题","stem":"唐代食疗专著《食疗本草》的作者是（ ）。","options":["孙思邈","昝殷","孟诜","陈士良"],"answer":[2],"explanation":"唐代孟诜撰《食疗本草》；昝殷撰《食医心鉴》，陈士良撰《食性本草》。"},{"id":"set2-single-5","globalNumber":5,"localNumber":5,"type":"single","typeLabel":"单项选择题","stem":"宋代“厨司”的主要职责是（ ）。","options":["掌祭祀、宴飨的礼器陈设","专管宫廷酒库酿造","担任贵族家庭女厨师长","打料、批切、烹炮、下食、调和节次"],"answer":[3],"explanation":"“厨司，专掌打料、批切、烹炮、下食、调和节次”，体现厨房专业分工。"},{"id":"set2-single-6","globalNumber":6,"localNumber":6,"type":"single","typeLabel":"单项选择题","stem":"记录南宋一桌各种菜肴食品近 200 种豪华宴席的《武林旧事》，作者是（ ）。","options":["吴自牧","周密","林洪","陶谷"],"answer":[1],"explanation":"南宋周密《武林旧事》记录一桌食品累计近 200 种的豪华宴席。"},{"id":"set2-single-7","globalNumber":7,"localNumber":7,"type":"single","typeLabel":"单项选择题","stem":"宋代食治食疗专著《养老奉亲书》的作者是（ ）。","options":["陈直","孟诜","忽思慧","林洪"],"answer":[0],"explanation":"宋神宗元丰年间陈直撰《养老奉亲书》。"},{"id":"set2-single-8","globalNumber":8,"localNumber":8,"type":"single","typeLabel":"单项选择题","stem":"《饮膳正要》全书卷数及所记宫廷食品、菜肴数量，正确的一组是（ ）。","options":["2 卷；食品近 100 种；菜肴近 50 种","3 卷；食品近 200 种；菜肴近 100 种","3 卷；食品近 300 种；菜肴近 200 种","10 卷；食品近 300 种；菜肴近 200 种"],"answer":[2],"explanation":"《饮膳正要》共 3 卷，卷一、卷二记食品近 300 种，其中菜肴近 200 种。"},{"id":"set2-single-9","globalNumber":9,"localNumber":9,"type":"single","typeLabel":"单项选择题","stem":"关于“爆”类菜肴的制作源流，符合原文表述的是（ ）。","options":["起源于唐代，宋代逐渐消失","源于宋代，明代得到广泛运用并逐步完善","起源于元代，清代才进入宫廷","明代首创，清代形成完整体系"],"answer":[1],"explanation":"“爆”在宋代已有记录，明代广泛运用并逐步完善，是中国菜肴火功与快速制作特色的体现。"},{"id":"set2-single-10","globalNumber":10,"localNumber":10,"type":"single","typeLabel":"单项选择题","stem":"清代菜谱《随园食单》的作者是（ ）。","options":["顾仲","袁枚","李化楠","曾懿"],"answer":[1],"explanation":"清代袁枚撰《随园食单》。"},{"id":"set2-multiple-1","globalNumber":11,"localNumber":1,"type":"multiple","typeLabel":"多项选择题","stem":"魏晋南北朝时期菜肴发展的重要特征包括（ ）。","options":["战乱和人口南迁促进南北菜肴交流、融合","官僚士大夫、文人追求奢侈生活，对菜肴发展产生刺激","佛教斋食素馔与传统素食结合，推动素菜发展","《食疏》《崔氏食经》等出现，推动烹饪技术理论化"],"answer":[0,1,2,3],"explanation":"四项正是原文概括的魏晋南北朝菜肴发展四大特征。"},{"id":"set2-multiple-2","globalNumber":12,"localNumber":2,"type":"multiple","typeLabel":"多项选择题","stem":"关于《齐民要术》所记调味品，下列表述正确的有（ ）。","options":["酒可用于烹调鱼、肉、蛤、鳖，起去腥膻作用","醋古称酢、苦酒，可去腥膻、调酸味、解毒杀菌","糖古称饧、饴，北朝时期所用主要为麦芽糖","齑是经过发酵的豆制品，与今天的酱油制法相同"],"answer":[0,1,2],"explanation":"齑是姜、蒜、韭等辛香原料捣碎混合的调味剂；发酵豆制品是豉，D 错。"},{"id":"set2-multiple-3","globalNumber":13,"localNumber":3,"type":"multiple","typeLabel":"多项选择题","stem":"隋唐食疗养生著作及作者对应正确的有（ ）。","options":["孟诜《食疗本草》","昝殷《食医心鉴》","孙思邈《千金要方》《千金翼方》中有食疗内容","陈士良《食性本草》"],"answer":[0,1,2,3],"explanation":"四项著作及作者对应均符合原文。"},{"id":"set2-multiple-4","globalNumber":14,"localNumber":4,"type":"multiple","typeLabel":"多项选择题","stem":"南宋临安下列食店中，属于原文列举的主要风味食店的有（ ）。","options":["羊饭店","南食店","川饭店（川饭分茶）","闽菜馆"],"answer":[0,1,2],"explanation":"原文所列临安主要风味食店有羊饭店、南食店、川饭店（川饭分茶）、北食店、素食店、衢州饭店等，未列“闽菜馆”，D 错。"},{"id":"set2-multiple-5","globalNumber":15,"localNumber":5,"type":"multiple","typeLabel":"多项选择题","stem":"关于清代宫廷菜与地方菜系，下列表述正确的有（ ）。","options":["清宫菜具有体系完备、技艺全面、原料繁盛、菜肴众多等特点","清代川菜形成“一菜一格，百菜百味”的特征","粤菜由广州菜、潮州菜、东江菜组成","苏州菜口味趋咸，以咸鲜为唯一特色"],"answer":[0,1,2],"explanation":"苏州菜口味趋甜，并非以咸鲜为唯一特色，D 错。"},{"id":"set2-tf-1","globalNumber":16,"localNumber":1,"type":"tf","typeLabel":"判断题","stem":"魏晋南北朝菜肴发展受到人口迁移、奢侈风气、佛教素馔和食书编写等多方面影响。（ ）","options":["√ 正确","× 错误"],"answer":[0],"explanation":"四项均属原文概括的魏晋南北朝菜肴发展特征。"},{"id":"set2-tf-2","globalNumber":17,"localNumber":2,"type":"tf","typeLabel":"判断题","stem":"《齐民要术》是当时世界农业科学文化史上第一部保存完整、较有系统的农业科技专著。（ ）","options":["√ 正确","× 错误"],"answer":[0],"explanation":"符合《齐民要术》的地位表述。"},{"id":"set2-tf-3","globalNumber":18,"localNumber":3,"type":"tf","typeLabel":"判断题","stem":"隋唐“饤食”类花色艺术菜多为御用之品。（ ）","options":["√ 正确","× 错误"],"answer":[0],"explanation":"“饤食”专用于观赏，多为御用之品。"},{"id":"set2-tf-4","globalNumber":19,"localNumber":4,"type":"tf","typeLabel":"判断题","stem":"原文认为“厨娘”最早出现于宋代，唐代尚无专职女性厨师。（ ）","options":["√ 正确","× 错误"],"answer":[1],"explanation":"原文指出“厨娘”早在唐代已经非常流行，如段文昌府的膳祖；宋代在市场和分工推动下更突出。"},{"id":"set2-tf-5","globalNumber":20,"localNumber":5,"type":"tf","typeLabel":"判断题","stem":"宋代羊饭店主要是经营北方菜肴食品的饭店，菜肴以羊肉及其制品为主。（ ）","options":["√ 正确","× 错误"],"answer":[0],"explanation":"羊饭店经营北方菜肴，尤应契丹、女真等北方民族饮食需要，以羊肉及其制品为主。"},{"id":"set2-tf-6","globalNumber":21,"localNumber":6,"type":"tf","typeLabel":"判断题","stem":"《饮膳正要》是元代宫廷饮膳太医忽思慧撰写的重要食书。（ ）","options":["√ 正确","× 错误"],"answer":[0],"explanation":"忽思慧是元代宫廷饮膳太医，《饮膳正要》具有重要饮食文化史意义。"},{"id":"set2-tf-7","globalNumber":22,"localNumber":7,"type":"tf","typeLabel":"判断题","stem":"“行帐八珍”所列八种食品全部都属于菜肴。（ ）","options":["√ 正确","× 错误"],"answer":[1],"explanation":"行帐八珍是珍味食品总称，其中属于菜肴的有驼蹄羹、驼鹿唇、天鹅炙、软玉膏等，并非八种全是菜肴。"},{"id":"set2-tf-8","globalNumber":23,"localNumber":8,"type":"tf","typeLabel":"判断题","stem":"元代锅烧肉、碗蒸羊使用湿纸封闭，可保香并节约燃料；碗蒸羊与佛跳墙的隔水炖有相通之处。（ ）","options":["√ 正确","× 错误"],"answer":[0],"explanation":"湿纸封闭既可保香，又利于节约燃料；隔水炖与佛跳墙异曲同工。"},{"id":"set2-tf-9","globalNumber":24,"localNumber":9,"type":"tf","typeLabel":"判断题","stem":"明代“爆”法是在宋代已有记录的基础上得到广泛运用并逐步完善的。（ ）","options":["√ 正确","× 错误"],"answer":[0],"explanation":"符合“爆”源于宋、明代广泛运用并逐步完善的表述。"},{"id":"set2-tf-10","globalNumber":25,"localNumber":10,"type":"tf","typeLabel":"判断题","stem":"清初宫中仅用满席，康熙时兼用汉席。（ ）","options":["√ 正确","× 错误"],"answer":[0],"explanation":"清初仅用满席，康熙时兼用汉席。"},{"id":"set2-term-1","globalNumber":26,"localNumber":1,"type":"term","typeLabel":"名词解释","stem":"请解释：烧尾宴","referenceHtml":"<p><strong>烧尾宴</strong>：唐代具有代表性的宴席。其特点为烹调方法推陈出新、菜肴款式标新立异、原料丰富多彩；史籍所载名品有逍遥炙、浑羊殁忽、热洛河等，反映唐代烹饪技艺和宴会水平。</p>","keypoints":[{"label":"唐代宴席","aliases":["唐代","唐朝"]},{"label":"烹调方法推陈出新","aliases":["推陈出新","烹调方法"]},{"label":"菜肴款式标新立异","aliases":["标新立异","款式"]},{"label":"原料丰富多彩","aliases":["丰富多彩","原料"]},{"label":"代表名品","aliases":["逍遥炙","浑羊殁忽","热洛河","驼峰炙"]}],"passRatio":0.6},{"id":"set2-term-2","globalNumber":27,"localNumber":2,"type":"term","typeLabel":"名词解释","stem":"请解释：蟹酿橙","referenceHtml":"<p><strong>蟹酿橙</strong>：宋代著名酿制菜肴，其妙处在于把橙肉、鱼肉、蟹肉等融合在一起，制作巧妙、风味鲜美并流传后世，对后来以蔬菜、水果为外品酿制菜肴产生较大影响。</p>","keypoints":[{"label":"宋代／宋","aliases":["宋代","宋"]},{"label":"橙肉","aliases":["橙肉","橙"]},{"label":"蟹肉","aliases":["蟹肉","蟹"]},{"label":"酿制做法","aliases":["酿制","酿"]},{"label":"对后世果蔬酿菜有影响","aliases":["后世","影响","果蔬","酿制菜肴"]}],"passRatio":0.6},{"id":"set2-term-3","globalNumber":28,"localNumber":3,"type":"term","typeLabel":"名词解释","stem":"请解释：行帐八珍","referenceHtml":"<p><strong>行帐八珍</strong>：又称“行厨八珍”，是元代蒙古族珍味食品的总称，包括醍醐、麈沆、驼蹄羹、驼鹿唇、驼乳糜、天鹅炙、紫玉浆、软玉膏八种；其中驼蹄羹、驼鹿唇、天鹅炙、软玉膏等属于菜肴。</p>","keypoints":[{"label":"元代／蒙古","aliases":["元代","蒙古"]},{"label":"又称行厨八珍","aliases":["行厨八珍","行帐八珍"]},{"label":"八种珍味总称","aliases":["八种","总称","珍味"]},{"label":"部分属于菜肴","aliases":["驼蹄羹","驼鹿唇","天鹅炙","软玉膏","属于菜肴"]}],"passRatio":0.6},{"id":"set2-term-4","globalNumber":29,"localNumber":4,"type":"term","typeLabel":"名词解释","stem":"请解释：厨娘","referenceHtml":"<p><strong>厨娘</strong>：古代从事厨房烹制的女性专业人员。唐代已经流行，段文昌府有“膳祖”，南宋高宗御膳房有“刘娘子”；宋代随市场发展和厨房分工精细化而更加突出，画像砖也记录了厨娘的整装、斫鱼、煎茶、涤器等活动。</p>","keypoints":[{"label":"女性专业人员","aliases":["女性","女子"]},{"label":"从事厨房烹制","aliases":["厨房","烹调","烹制"]},{"label":"唐代／膳祖","aliases":["唐代","膳祖"]},{"label":"宋代／刘娘子","aliases":["宋代","刘娘子"]},{"label":"市场与分工推动","aliases":["市场","分工"]}],"passRatio":0.6},{"id":"set2-term-5","globalNumber":30,"localNumber":5,"type":"term","typeLabel":"名词解释","stem":"请解释：《随园食单》","referenceHtml":"<p><strong>《随园食单》</strong>：清代袁枚所撰代表性菜谱。其记录特色包括：突出关键技术点；注明菜品来源；强调亲尝或亲见；同类菜相互比较；兼收高档与家常菜；有话则长、无话则短，文字清新耐读。</p>","keypoints":[{"label":"袁枚","aliases":["袁枚"]},{"label":"清代","aliases":["清代","清朝"]},{"label":"突出关键技术","aliases":["关键技术","要领"]},{"label":"注明来源／亲尝亲见","aliases":["来源","亲尝","亲见"]},{"label":"比较／兼收高低档","aliases":["比较","高低档","家常菜"]},{"label":"有话则长、清新耐读","aliases":["有话则长","清新","无话则短"]}],"passRatio":0.6},{"id":"set2-short-1","globalNumber":31,"localNumber":1,"type":"short","typeLabel":"简答题","stem":"简述魏晋南北朝时期中国菜肴发展的主要特征。","referenceHtml":"<ul><li><strong>南北与民族融合</strong>：战乱和人口南迁把北方品种、技法、口味带到南方；北方少数民族菜肴进入黄河以南及长江流域，与汉族饮食融合。</li><li><strong>奢侈风气刺激</strong>：官僚士大夫、文人因前途失意而追求奢华生活与精美饮食，客观上推动菜品精细化，但带有畸形成分。</li><li><strong>佛教素馔兴起</strong>：佛教普及使斋食素馔盛行，并与传统素食结合，奠定中国素菜体系的基础。</li><li><strong>理论著作增多</strong>：《食疏》《崔氏食经》《食经》《食馔次第法》等出现，菜肴制作由经验进一步上升为理论，并出现高手、美食家。</li></ul>","keypoints":[{"label":"南北与民族融合","aliases":["南北","民族融合","人口南迁"]},{"label":"奢侈风气刺激","aliases":["奢侈","豪华","士大夫"]},{"label":"佛教素馔兴起","aliases":["佛教","素馔","素菜"]},{"label":"理论著作增多","aliases":["食疏","食经","理论","著作"]}],"passRatio":0.55},{"id":"set2-short-2","globalNumber":32,"localNumber":2,"type":"short","typeLabel":"简答题","stem":"隋唐食疗养生菜肴有哪些发展表现？《食医心鉴》在烹调上有什么特点？","referenceHtml":"<ul><li>隋唐以食养生、以食疗疾的认识日益提高，食疗菜肴成为菜肴制作水平提高的重要标志。</li><li>食疗内容多保存在医药典籍中，出现孟诜《食疗本草》、昝殷《食医心鉴》，孙思邈《千金要方》《千金翼方》也收录食疗菜肴，后唐陈士良撰《食性本草》。</li><li>《食医心鉴》以食治疗疾为目的，烹调上强调保持原料原味、调味清淡。</li><li>常用蒸、煮、煨、炙、炖等法，减少浓烈调味，使食物兼具可口与养生功能。</li><li>这反映菜肴功能由单纯果腹、享乐扩展到保健、疗疾，体现医食结合传统。</li></ul>","keypoints":[{"label":"食养食疗发展","aliases":["食疗","食养"]},{"label":"食疗著作","aliases":["食疗本草","食医心鉴","食性本草","千金"]},{"label":"《食医心鉴》为食治疗疾","aliases":["食医心鉴","食治"]},{"label":"保持原味、调味清淡","aliases":["原味","清淡"]},{"label":"蒸煮煨炙炖","aliases":["蒸","煮","煨","炙","炖"]},{"label":"医食结合","aliases":["医食","养生","疗疾"]}],"passRatio":0.55},{"id":"set2-short-3","globalNumber":33,"localNumber":3,"type":"short","typeLabel":"简答题","stem":"宋代主要出现了哪些菜肴风味体系与特色食店？它们反映了怎样的饮食市场面貌？","referenceHtml":"<ul><li>两宋已形成南食、北食、羊食、川食、素食、衢州食等众多风味体系，为后来四大菜系、八大菜系奠基。</li><li>羊饭店：经营北方菜肴，主要面向契丹、女真等北方民族，以羊肉及其制品为主。</li><li>南食店：经营江南风味，满足南方士人饮食需要；川饭店（川饭分茶）经营四川风味。</li><li>北食店：相对南食店而言，经营北方菜肴；素食店又称“素食分茶店”，为佛教信徒提供素斋。</li><li>衢州饭店又称“闷饭店”，专卖家常饭菜，适应普通食客粗饱需求。</li><li>这些食店继承旧京传统并适应汴梁、临安多地域人口汇聚需要，说明宋代城市商业发达、餐饮市场细分、风味经营专业化。</li></ul>","keypoints":[{"label":"南宋主要风味体系","aliases":["南食","北食","羊食","川食","素食","衢州"]},{"label":"羊饭店：北方／羊肉","aliases":["羊饭店","羊肉"]},{"label":"南食店与川饭店","aliases":["南食店","川饭店","川饭分茶"]},{"label":"北食店与素食店","aliases":["北食店","素食店","素食分茶"]},{"label":"衢州饭店／闷饭店","aliases":["衢州饭店","闷饭店"]},{"label":"市场细分与人口汇聚","aliases":["市场","细分","人口","旧京","专业化"]}],"passRatio":0.55},{"id":"set2-short-4","globalNumber":34,"localNumber":4,"type":"short","typeLabel":"简答题","stem":"《饮膳正要》的主要内容与元代宫廷饮食特征是什么？","referenceHtml":"<ul><li>《饮膳正要》为元代宫廷饮膳太医忽思慧所撰，融食肴养生与烹饪于一体，共 3 卷。</li><li>卷一、卷二记录宫廷流行的菜肴、主食、汤饮、羹粥等近 300 种，其中各色菜肴近 200 种。</li><li>肉类在元代宫廷饮食中占绝对地位，尤其突出羊肉及羊的不同部位；“柳蒸羊”为蒙古族烤全羊的一种。</li><li>食材和菜名保留蒙古传统，并大量使用野味，部分调味原料来自波斯人或阿拉伯人。</li><li>“行帐八珍”是蒙古珍味总称，其中驼蹄羹、驼鹿唇、天鹅炙、软玉膏等为菜肴；贵族肉食丰富，而平民日常多为蔬菜素茹、酱品和干盐。</li></ul>","keypoints":[{"label":"忽思慧《饮膳正要》","aliases":["忽思慧","饮膳正要"]},{"label":"3 卷／近 300 种／近 200 种","aliases":["3卷","三卷","300","200"]},{"label":"羊肉／柳蒸羊","aliases":["羊肉","柳蒸羊"]},{"label":"蒙古传统／野味／外来调味","aliases":["蒙古","野味","波斯","阿拉伯"]},{"label":"行帐八珍","aliases":["行帐八珍","行厨八珍"]},{"label":"贵族肉食、平民素茹","aliases":["贵族","平民","素茹","肉食"]}],"passRatio":0.55},{"id":"set2-short-5","globalNumber":35,"localNumber":5,"type":"short","typeLabel":"简答题","stem":"孔府菜是怎样形成的？其技艺特征和宴席结构如何？","referenceHtml":"<ul><li><strong>形成</strong>：孔府饮食文化主要起源于祭祀活动，孔府菜的形成与祭孔不可分割。《孔氏祖训箴规》要求祭祀“必洁、必丰、必诚、必敬”。至清末，孔府菜形成从家常到宴席、从一般原料到高档菜的完整体系。</li><li><strong>技艺特征</strong>：用料极其广泛；制作极为精细；极具富贵气息；极具美感与文化韵味。</li><li><strong>审美追求</strong>：把优质原料、美好口味与生动形象结合，达到质美、味美、形美统一，是孔府烹饪的最高境界。</li><li><strong>宴席结构</strong>：冷菜（围碟）为“先头部队”；大菜又称大件，其数量和质量是衡量宴席规格的重要依据；行件又称热炒；饭菜在饮酒后佐食下饭。</li><li><strong>代表与文献</strong>：“神仙鸭子”原名“清蒸全鸭”，常作大件上席；张廉明《孔府名馔》选编 186 种，是我国第一本较全面整理孔府菜的专业书。</li></ul>","keypoints":[{"label":"起源于祭祀／祭孔","aliases":["祭祀","祭孔"]},{"label":"清末形成完整体系","aliases":["清末","体系"]},{"label":"孔府菜四项技艺特征","aliases":["用料","精细","富贵","文化韵味"]},{"label":"质美、味美、形美统一","aliases":["质美","味美","形美"]},{"label":"冷菜—大菜—行件—饭菜","aliases":["冷菜","大菜","大件","行件","热炒","饭菜"]},{"label":"神仙鸭子／《孔府名馔》","aliases":["神仙鸭子","孔府名馔","186"]}],"passRatio":0.55},{"id":"set2-analysis-1","globalNumber":36,"localNumber":1,"type":"analysis","typeLabel":"分析题","stem":"阅读下列材料并回答问题。","material":["材料一：清代是我国菜肴烹饪理论最为发达的时期，菜谱类著作明显增多，袁枚《随园食单》、顾仲《养小录》、无名氏《调鼎集》等各具特色。袁枚记菜突出关键技术，注明来源，强调亲尝亲见，兼收高低档菜肴，并常作同类比较。","材料二：清代川菜吸收南北菜肴之长，形成“一菜一格，百菜百味”；粤菜由广州、潮州、东江风味组成；江苏菜包括南京、苏州、扬州、淮安等风味；浙江菜以杭州、宁波、绍兴为代表；福建菜有福州、闽南、闽西等体系。"],"subprompts":["1. 根据材料一，概括清代菜肴理论发达的表现，并说明《随园食单》的主要记录特色。","2. 根据材料二，概括清代地方菜系发展的主要格局。","3. 综合材料，分析清代菜肴“继承、融合、创新、地域化”之间的关系。 ---"],"referenceHtml":"<section class=\"ref-section\"><h4>清代菜肴理论发达的表现与《随园食单》特色</h4><ul><li><strong>数量增多、类型丰富</strong>：清代总结菜肴制作方法的菜谱类著作尤其多，兼有烹饪、养生、家庭中馈和饮食史料类著作。</li><li><strong>名家名作集中</strong>：袁枚《随园食单》、顾仲《养小录》、朱彝尊《食宪鸿秘》、李化楠《醒园录》、曾懿《中馈录》、无名氏《调鼎集》、徐珂《清稗类钞·饮食类》等共同构成清代饮食写作高峰。</li><li><strong>记录方式成熟</strong>：《调鼎集》规模宏大、分类明确，既记调味与菜品，又设专章记宴席，显示编纂体例的进步。</li><li><strong>《随园食单》六大特色</strong>：突出关键技术；注明菜品来源；强调亲尝或亲见；同类菜比较优劣；兼收高档菜与中低档家常菜；有话则长、无话则短，清新耐读。</li><li><strong>理论意义</strong>：既保存技术，又记录地域、人物、风味和品质判断，使菜谱兼具技术文献、生活史料和审美批评价值。</li></ul></section><section class=\"ref-section\"><h4>清代地方菜系发展的主要格局</h4><ul><li><strong>多中心、多层级并进</strong>：川、粤、苏、浙、皖、闽等地方风味均有发展，不再只是单一宫廷或地方模式。</li><li><strong>一大菜系含多个地方分支</strong>：粤菜含广州、潮州、东江；江苏菜含南京、苏州、镇江、扬州、淮安；浙江菜以杭州、宁波、绍兴为代表；福建菜含福州、闽南、闽西。</li><li><strong>风味特色分化明显</strong>：川菜“一菜一格，百菜百味”；南京菜口味平和；扬州菜刀工精细、味厚醇美；苏州菜趋甜；杭州菜兼收南北技法。</li><li><strong>菜系之间相互吸收</strong>：川菜吸收南北菜肴和官府、盐商、文人宴席之长，形成“北菜川烹、南菜川味”。</li><li><strong>宫廷与地方互动</strong>：江南名厨进入清宫，地方风味进入御膳；清宫菜又融合山东、扬州、苏州、杭州等风味，显示上下层交流。</li></ul></section><section class=\"ref-section\"><h4>“继承、融合、创新、地域化”之间的关系</h4><ul><li><strong>继承是基础</strong>：清代菜系并非横空出现，而是延续前代烹饪经验；如杭州菜继承南宋以来南北烹调技艺，川菜亦积累长期地方传统。</li><li><strong>融合是路径</strong>：人口流动、商业往来、盐商与官府宴席、宫廷与地方厨师交流，使南北方、宫廷与民间、汉族与少数民族技法不断交汇。</li><li><strong>创新是结果</strong>：融合不是简单叠加，而是在本地口味、原料和技法中重新组合，形成“北菜川烹、南菜川味”“一菜一格，百菜百味”等新风格。</li><li><strong>地域化是落点</strong>：同一技法进入不同地区后，会受物产、气候、口味习惯影响而地方化；粤、苏、浙、闽均形成内部多分支，正说明地域条件具有塑造作用。</li><li><strong>理论总结反哺实践</strong>：清人通过菜谱、食单记录、比较和品评，把经验固定下来，又推动菜系特色更加自觉和稳定。</li><li><strong>总体关系</strong>：继承提供资源，融合扩大边界，创新形成特色，地域化完成落地；四者循环互动，共同推动清代菜肴由经验积累走向体系成熟。</li></ul><p>---</p></section>","keypoints":[{"label":"著作数量多、类型丰富","aliases":["数量","类型","著作","菜谱"]},{"label":"名家名作集中","aliases":["随园食单","养小录","调鼎集","食宪鸿秘","醒园录"]},{"label":"记录体例成熟","aliases":["调鼎集","分类","体例","宴席"]},{"label":"突出关键技术","aliases":["关键技术","要领"]},{"label":"注明来源、亲尝亲见","aliases":["来源","亲尝","亲见"]},{"label":"同类比较、兼收高低档","aliases":["比较","高低档","家常菜"]},{"label":"有话则长、清新耐读","aliases":["有话则长","无话则短","清新"]},{"label":"理论文献价值","aliases":["理论","价值","史料"]},{"label":"多中心、多层级","aliases":["多中心","多层级","地方","菜系"]},{"label":"菜系含多个分支","aliases":["广州","潮州","东江","南京","苏州","杭州","闽南","闽西"]},{"label":"风味特色分化","aliases":["一菜一格","百菜百味","醇美","趋甜","口味平和"]},{"label":"菜系相互吸收","aliases":["吸收","川烹","川味"]},{"label":"宫廷与地方互动","aliases":["宫廷","名厨","御膳"]},{"label":"继承是基础","aliases":["继承","延续","南宋"]},{"label":"融合是路径","aliases":["融合","交流","交汇"]},{"label":"创新是结果","aliases":["创新","重新组合","新风格"]},{"label":"地域化是落点","aliases":["地域化","地方化","物产","口味"]},{"label":"理论总结反哺实践","aliases":["理论","总结","反哺","品评"]},{"label":"四者循环互动","aliases":["循环","互动","共同"]}],"passRatio":0.55}]}]};
+const STORAGE_KEY = 'caiyao-wenhua-interactive-quiz-v2';
+const SET_MAP = Object.fromEntries(QUIZ_DATA.sets.map(s => [s.id, s]));
+
+function freshState(){
+  return {version:2, activeSet:'set1', positions:{set1:0,set2:0}, responses:{}};
+}
+function loadState(){
+  const base = freshState();
+  try{
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if(saved && saved.version === 2 && saved.responses && saved.positions){
+      base.activeSet = SET_MAP[saved.activeSet] ? saved.activeSet : 'set1';
+      base.positions = Object.assign(base.positions, saved.positions);
+      base.responses = saved.responses;
+    }
+  }catch(e){}
+  return base;
+}
+let state = loadState();
+function saveState(){ try{localStorage.setItem(STORAGE_KEY, JSON.stringify(state));}catch(e){} }
+function currentSet(){ return SET_MAP[state.activeSet] || QUIZ_DATA.sets[0]; }
+function currentQuestion(){
+  const set = currentSet();
+  const pos = Math.max(0, Math.min(set.questions.length - 1, state.positions[set.id] || 0));
+  state.positions[set.id] = pos;
+  return set.questions[pos];
+}
+function getEntry(id, create=false){
+  if(!state.responses[id] && create){
+    state.responses[id] = {selection:[], response:'', submitted:false, correct:null, status:null, hits:[], manual:null};
+  }
+  return state.responses[id];
+}
+function escapeHTML(value){
+  return String(value == null ? '' : value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function qStatus(q, entry){
+  if(!entry || !entry.submitted) return 'unanswered';
+  if(q.type === 'single' || q.type === 'multiple' || q.type === 'tf') return entry.correct ? 'correct' : (entry.status === 'partial' ? 'partial' : 'wrong');
+  if(entry.manual === 'correct') return 'correct';
+  if(entry.manual === 'review') return 'wrong';
+  return entry.status === 'pass' ? 'correct' : (entry.status === 'partial' ? 'partial' : 'wrong');
+}
+function isCompleted(entry){ return !!(entry && entry.submitted); }
+function formatChoiceAnswer(q){
+  if(q.type === 'tf') return q.answer[0] === 0 ? '√ 正确' : '× 错误';
+  return q.answer.map(i => String.fromCharCode(65+i)).join('、');
+}
+function formatSelection(q, selection){
+  if(!selection || !selection.length) return '未作答';
+  if(q.type === 'tf') return selection[0] === 0 ? '√ 正确' : '× 错误';
+  return selection.slice().sort((a,b)=>a-b).map(i => String.fromCharCode(65+i)).join('、');
+}
+
+function render(){
+  renderTabs();
+  renderSidebar();
+  renderQuestion();
+}
+
+function renderTabs(){
+  const tabs = document.getElementById('setTabs');
+  tabs.innerHTML = QUIZ_DATA.sets.map(set => {
+    const done = set.questions.filter(q => isCompleted(getEntry(q.id))).length;
+    return `<button class="set-tab ${set.id===state.activeSet?'active':''}" data-action="switch-set" data-set="${set.id}" aria-pressed="${set.id===state.activeSet}">
+      <span><b>${escapeHTML(set.title)}</b><span>${escapeHTML(set.subtitle)}</span></span>
+      <em>${done}/36</em>
+    </button>`;
+  }).join('');
+}
+
+function renderSidebar(){
+  const set = currentSet();
+  const completed = set.questions.filter(q => isCompleted(getEntry(q.id))).length;
+  const mastered = set.questions.filter(q => qStatus(q, getEntry(q.id)) === 'correct').length;
+  const toReview = Math.max(0, completed - mastered);
+  const pct = Math.round(completed / set.questions.length * 100);
+  const nav = set.questions.map((q, i) => {
+    const entry = getEntry(q.id);
+    const status = qStatus(q, entry);
+    const draft = !isCompleted(entry) && entry && ((entry.selection && entry.selection.length) || (entry.response && entry.response.trim()));
+    const cls = [status === 'unanswered' ? '' : status, 'nav-btn', i === state.positions[set.id] ? 'current' : '', draft ? 'draft' : ''].filter(Boolean).join(' ');
+    const title = `第 ${q.globalNumber} 题 · ${q.typeLabel} · ${isCompleted(entry) ? (status === 'correct' ? '已掌握' : status === 'partial' ? '部分正确' : '待加强') : '未完成'}`;
+    return `<button class="${cls}" data-action="go" data-index="${i}" title="${escapeHTML(title)}" aria-label="${escapeHTML(title)}">${q.globalNumber}</button>`;
+  }).join('');
+  document.getElementById('sidebar').innerHTML = `
+    <section class="card progress-card">
+      <div class="eyebrow">本套进度</div>
+      <div class="progress-title"><b>${completed}</b><span>/ 36 已完成</span></div>
+      <div class="progress-bar"><i style="width:${pct}%"></i></div>
+      <div class="progress-meta"><span>已掌握 <b>${mastered}</b></span><span>待加强 ${toReview}</span><span>${pct}%</span></div>
+    </section>
+    <section class="card sheet-card">
+      <div class="sheet-head"><b>答题卡</b><span>点击题号跳转</span></div>
+      <div class="nav-grid">${nav}</div>
+      <div class="legend">
+        <span><i style="background:#227458"></i>已掌握</span>
+        <span><i style="background:#b33b3b"></i>待加强</span>
+        <span><i style="background:#a86a17"></i>部分正确</span>
+        <span><i style="background:#fff;border:1px solid #d4c9b9"></i>未完成</span>
+      </div>
+      <button class="clear-set" data-action="clear-set">清空本套作答</button>
+    </section>`;
+}
+function renderQuestion(){
+  const set = currentSet();
+  const q = currentQuestion();
+  const entry = getEntry(q.id);
+  const submitted = isCompleted(entry);
+  const typeClass = q.type === 'multiple' ? 'multiple' : (q.type === 'tf' ? 'tf' : (q.type === 'single' ? '' : 'open'));
+  const isOpen = ['term','short','analysis'].includes(q.type);
+  let body = '', actions = '', feedback = '';
+
+  if(q.type === 'single' || q.type === 'multiple' || q.type === 'tf'){
+    const selected = (entry && entry.selection) || [];
+    const inputType = q.type === 'multiple' ? 'checkbox' : 'radio';
+    const options = q.options.map((opt, i) => {
+      const isSel = selected.includes(i);
+      const isCorrect = q.answer.includes(i);
+      let cls = '';
+      if(isSel) cls += ' selected';
+      if(submitted && isCorrect) cls += ' correct-choice';
+      if(submitted && isSel && !isCorrect) cls += ' wrong-choice';
+      let key = String.fromCharCode(65+i), text = opt;
+      if(q.type === 'tf'){ key = opt.slice(0,1); text = opt.slice(2); }
+      return `<label class="option${cls}">
+        <input type="${inputType}" name="${q.id}" data-option="${i}" ${isSel?'checked':''} ${submitted?'disabled':''}>
+        <span class="option-key">${escapeHTML(key)}</span>
+        <span class="option-text">${escapeHTML(text)}</span>
+      </label>`;
+    }).join('');
+    body = `<div class="options" role="${q.type==='multiple'?'group':'radiogroup'}">${options}</div>`;
+    if(submitted) feedback = choiceFeedback(q, entry);
+  }else{
+    let material = '';
+    if(q.type === 'analysis'){
+      const paras = (q.material || []).map(p => `<p>${escapeHTML(p)}</p>`).join('');
+      const prompts = (q.subprompts || []).map(p => `<div class="prompt-item">${escapeHTML(p)}</div>`).join('');
+      material = `<div class="source-material"><div class="kicker">阅读材料</div>${paras}<div class="prompt-list">${prompts}</div></div>`;
+    }
+    const value = entry && entry.response ? entry.response : '';
+    const minRows = q.type === 'analysis' ? 'analysis' : '';
+    const placeholder = q.type === 'term'
+      ? '写出定义、时代或来源、代表内容及意义……'
+      : (q.type === 'short' ? '先列要点，再用完整语句展开……' : '按小问分点作答，先亮结论，再写史实与影响……');
+    body = `${material}<div class="writing-box ${minRows}">
+      <label for="openAnswer">文字作答区</label>
+      <textarea id="openAnswer" placeholder="${escapeHTML(placeholder)}" ${submitted?'disabled':''}>${escapeHTML(value)}</textarea>
+      <div class="hint-row"><span>提交后按关键词覆盖给出即时反馈，并可对照参考答案自评</span><span id="charCount">${value.length} 字</span></div>
+    </div>`;
+    if(submitted) feedback = openFeedback(q, entry);
+  }
+
+  if(!submitted){
+    const disabled = isOpen ? !(entry && entry.response && entry.response.trim()) : !(entry && entry.selection && entry.selection.length);
+    actions = `<div class="answer-actions">
+      <button class="btn primary" id="submitBtn" data-action="submit" ${disabled?'disabled':''}>提交本题</button>
+      <span class="action-note">${isOpen?'提交后显示要点检查与参考答案':'提交后立即判定并显示解析'}</span>
+    </div>`;
+  }else{
+    actions = `<div class="answer-actions"><button class="btn ghost" data-action="redo">重做本题</button><button class="btn primary" data-action="next">下一题</button></div>`;
+  }
+
+  const prevDisabled = state.positions[set.id] <= 0;
+  const nextDisabled = state.positions[set.id] >= set.questions.length - 1;
+  document.getElementById('questionPanel').innerHTML = `<article class="card question-card">
+    <div class="question-topline">
+      <div class="badges"><span class="type-chip ${typeClass}">${escapeHTML(q.typeLabel)}</span>${isOpen?'<span class="auto-chip">关键词判定</span>':''}</div>
+      <div class="question-index">第 <b>${String(q.localNumber).padStart(2,'0')}</b> 题 <span>· 全卷 ${q.globalNumber}/36</span></div>
+    </div>
+    <h2 class="stem">${escapeHTML(q.stem)}</h2>
+    ${body}
+    ${actions}
+    ${feedback}
+    <div class="bottom-nav">
+      <button class="btn ghost" data-action="prev" ${prevDisabled?'disabled':''}>上一题</button>
+      <span class="bottom-status">${escapeHTML(set.title)} · ${state.positions[set.id]+1} / ${set.questions.length}</span>
+      <button class="btn ghost" data-action="next" ${nextDisabled?'disabled':''}>下一题</button>
+    </div>
+  </article>`;
+}
+
+function choiceFeedback(q, entry){
+  const status = qStatus(q, entry);
+  const heading = status==='correct' ? '回答正确' : status==='partial' ? '选对了一部分' : '回答错误';
+  const icon = status==='correct' ? '✓' : status==='partial' ? '!' : '×';
+  const sel = entry.selection || [];
+  const missing = q.answer.filter(i => !sel.includes(i));
+  const extra = sel.filter(i => !q.answer.includes(i));
+  let detail = `<span>你的选择：<b>${escapeHTML(formatSelection(q, sel))}</b></span>`;
+  if(q.type === 'multiple' && (missing.length || extra.length)){
+    detail += `<span>漏选：<span class="${missing.length?'bad':'good'}">${missing.length?escapeHTML(missing.map(i=>String.fromCharCode(65+i)).join('、')):'无'}</span></span>`;
+    detail += `<span>错选：<span class="${extra.length?'bad':'good'}">${extra.length?escapeHTML(extra.map(i=>String.fromCharCode(65+i)).join('、')):'无'}</span></span>`;
+  }
+  return `<section class="feedback ${status}">
+    <div class="feedback-head"><span class="feedback-icon">${icon}</span><div><h3>${heading}</h3></div></div>
+    <div class="answer-line"><span>正确答案：<b>${escapeHTML(formatChoiceAnswer(q))}</b></span>${detail}</div>
+    <div class="explain-block"><div class="block-label">解析</div><p>${escapeHTML(q.explanation)}</p></div>
+  </section>`;
+}
+function openFeedback(q, entry){
+  const status = qStatus(q, entry);
+  const hitCount = (entry.hits || []).filter(Boolean).length;
+  const total = q.keypoints.length;
+  let heading = status==='correct' ? '要点较完整' : status==='partial' ? '部分要点已覆盖' : '要点还需补充';
+  if(entry.manual === 'correct') heading = '已自评：答对';
+  if(entry.manual === 'review') heading = '已自评：还需复习';
+  const icon = status==='correct' ? '✓' : status==='partial' ? '!' : '×';
+  const chips = q.keypoints.map((kp, i) => `<span class="kp-chip ${entry.hits && entry.hits[i] ? 'hit':'miss'}">${entry.hits && entry.hits[i] ? '✓':'○'} ${escapeHTML(kp.label)}</span>`).join('');
+  const activeCorrect = entry.manual === 'correct' ? ' active correct' : '';
+  const activeReview = entry.manual === 'review' ? ' active review' : '';
+  return `<section class="feedback ${status}">
+    <div class="feedback-head"><span class="feedback-icon">${icon}</span><div><h3>${heading}</h3><p class="coverage">关键词覆盖：${hitCount} / ${total} 个要点</p></div></div>
+    <div class="keypoint-panel"><div class="block-label">要点检查</div><div class="kp-chips">${chips}</div></div>
+    <p class="auto-note">自动结果只按关键词是否出现来估计要点覆盖，不判断语句逻辑；请结合参考答案自行复核。</p>
+    <div class="manual-row">
+      <button class="manual-btn${activeCorrect}" data-action="self-correct">我答对了</button>
+      <button class="manual-btn${activeReview}" data-action="self-review">还需复习</button>
+    </div>
+    <details class="reference" open>
+      <summary>参考答案与解析</summary>
+      <div class="reference-body">${q.referenceHtml}</div>
+    </details>
+  </section>`;
+}
+
+function normalized(s){
+  return String(s || '').toLowerCase().replace(/[\s\u3000，。；：、,.!?！？'"“”‘’（）()《》〈〉—\-·]/g,'');
+}
+function submitCurrent(){
+  const q = currentQuestion();
+  const entry = getEntry(q.id, true);
+  if(['single','multiple','tf'].includes(q.type)){
+    const sel = (entry.selection || []).slice().sort((a,b)=>a-b);
+    if(!sel.length){ toast('请先选择答案'); return; }
+    const ans = q.answer.slice().sort((a,b)=>a-b);
+    const exact = sel.length === ans.length && sel.every((v,i) => v === ans[i]);
+    const extra = sel.some(i => !ans.includes(i));
+    entry.submitted = true;
+    entry.correct = exact;
+    entry.status = exact ? 'pass' : (!extra ? 'partial' : 'fail');
+  }else{
+    const text = (entry.response || '').trim();
+    if(text.length < 2){ toast('请先输入你的回答'); return; }
+    const input = normalized(text);
+    const hits = q.keypoints.map(kp => kp.aliases.some(alias => input.includes(normalized(alias))));
+    const ratio = hits.length ? hits.filter(Boolean).length / hits.length : 0;
+    entry.submitted = true;
+    entry.hits = hits;
+    entry.ratio = ratio;
+    entry.status = ratio >= q.passRatio ? 'pass' : (ratio >= Math.max(0.25, q.passRatio * 0.6) ? 'partial' : 'fail');
+    entry.manual = null;
+  }
+  saveState(); render(); scrollToQuestion();
+}
+function rerenderDraft(){ renderSidebar(); renderQuestion(); }
+function scrollToQuestion(){
+  const node = document.getElementById('questionPanel');
+  if(node) node.scrollIntoView({behavior:'smooth', block:'start'});
+}
+function move(delta){
+  const set = currentSet();
+  const next = Math.max(0, Math.min(set.questions.length - 1, state.positions[set.id] + delta));
+  state.positions[set.id] = next;
+  saveState(); render(); scrollToQuestion();
+}
+function switchSet(id){
+  if(!SET_MAP[id]) return;
+  state.activeSet = id;
+  const pos = state.positions[id] || 0;
+  state.positions[id] = Math.max(0, Math.min(SET_MAP[id].questions.length - 1, pos));
+  saveState(); render();
+}
+let toastTimer;
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(()=>el.classList.remove('show'),1800);
+}
+
+document.addEventListener('click', event => {
+  const target = event.target.closest('[data-action]');
+  if(!target) return;
+  const action = target.dataset.action;
+  const q = currentQuestion();
+  if(action === 'switch-set') switchSet(target.dataset.set);
+  else if(action === 'go'){ state.positions[state.activeSet] = Number(target.dataset.index); saveState(); render(); scrollToQuestion(); }
+  else if(action === 'submit') submitCurrent();
+  else if(action === 'prev') move(-1);
+  else if(action === 'next') move(1);
+  else if(action === 'redo'){ delete state.responses[q.id]; saveState(); render(); }
+  else if(action === 'self-correct' || action === 'self-review'){
+    const entry = getEntry(q.id, true);
+    entry.manual = action === 'self-correct' ? 'correct' : 'review';
+    saveState(); render();
+  }
+  else if(action === 'clear-set'){
+    const set = currentSet();
+    if(confirm(`确定清空“${set.title}”的全部作答和自评吗？`)){
+      set.questions.forEach(qq => delete state.responses[qq.id]);
+      state.positions[set.id] = 0;
+      saveState(); render(); toast('已清空本套作答');
+    }
+  }
+});
+
+document.addEventListener('change', event => {
+  const input = event.target.closest('input[data-option]');
+  if(!input) return;
+  const q = currentQuestion();
+  const entry = getEntry(q.id, true);
+  const index = Number(input.dataset.option);
+  if(q.type === 'multiple'){
+    const selected = new Set(entry.selection || []);
+    if(input.checked) selected.add(index); else selected.delete(index);
+    entry.selection = Array.from(selected).sort((a,b)=>a-b);
+  }else{
+    entry.selection = [index];
+  }
+  entry.submitted = false; entry.correct = null; entry.status = null;
+  saveState(); rerenderDraft();
+});
+
+document.addEventListener('input', event => {
+  if(event.target.id !== 'openAnswer') return;
+  const q = currentQuestion();
+  const entry = getEntry(q.id, true);
+  entry.response = event.target.value;
+  entry.submitted = false; entry.status = null; entry.hits = []; entry.manual = null;
+  const count = document.getElementById('charCount');
+  if(count) count.textContent = `${event.target.value.length} 字`;
+  const btn = document.getElementById('submitBtn');
+  if(btn) btn.disabled = !event.target.value.trim();
+  saveState();
+});
+
+render();
+</script>
+</body>
+</html>
